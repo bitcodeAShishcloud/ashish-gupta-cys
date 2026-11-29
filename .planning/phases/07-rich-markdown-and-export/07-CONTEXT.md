@@ -2,9 +2,9 @@
 
 **Phase:** 7 — Rich Markdown Rendering & Export (chat + blog)
 **Date:** 2026-11-10
-**Input:** User direction (Hinglish, summarized): "text style and font ko aur customize karo taki jaisa bhi response aaye sab kaam kare; jab code aaye to copy-paste wala style me do (copy kar paye); mail format aur other formats bhi dena; kya kya jod sakte ho wo bhi batana; kuch clear karna ho to puch lena, apne se koi decision mat lena."
+**Input:** User direction (translated from Hinglish): "customize the text style and fonts further so that whatever kind of response arrives, everything renders correctly; when code appears, present it in a copy-paste style (so it can be copied); also provide mail format and other formats; tell me what else you can add; if something needs clarifying, ask me — do not make decisions on your own."
 
-Follow-up: **"sab jodo"** (include all proposed items) + **"jahan style aaye, ek baar puch lena kaunsa jodna hai"** → 7 style questions asked and answered in one round.
+Follow-up: **"include all proposed items"** + **"wherever a style choice comes up, ask once which one to include"** → 7 style questions asked and answered in one round.
 
 ## What This Phase Must Deliver
 
@@ -53,10 +53,10 @@ Applies to **both chat (`/chat` + widget) and blog articles** — the shared `co
 | 3 | Font controls placement | **Chat header toolbar** — compact A−/A+ + font dropdown, page and widget both | Always discoverable, no extra click |
 | 4 | Code block chrome | **Header bar always visible** — language + line numbers + Copy + Download + Wrap | Most discoverable; mobile-safe (no hover) |
 | 5 | Message action bar | **Always visible** under every assistant message | Mobile-friendly, no hover dependency |
-| 6 | "Mail format" meaning | **All three** — Copy-as-email + `mailto:` share button + AI email-draft prompt template | User chose "Teeno" |
-| 7 | New npm packages | **Yes, add all** — `shiki`, `katex`, `remark-math`, `rehype-katex`, `mermaid`, `jspdf`, `html2canvas`, `docx` | User chose "Haan, sab add karo" |
+| 6 | "Mail format" meaning | **All three** — Copy-as-email + `mailto:` share button + AI email-draft prompt template | User chose "All three" |
+| 7 | New npm packages | **Yes, add all** — `shiki`, `katex`, `remark-math`, `rehype-katex`, `mermaid`, `jspdf`, `html2canvas`, `docx` | User chose "Yes, add all of them" |
 
-**Explicit user constraint:** "apne se koi decision mat lena" — any new ambiguity must be asked, not assumed. The 7 answers above are the only style decisions; everything else is implementation detail for the planner/researcher.
+**Explicit user constraint (translated from Hinglish):** "do not make decisions on your own" — any new ambiguity must be asked, not assumed. The 7 answers above are the only style decisions; everything else is implementation detail for the planner/researcher.
 
 ## Design Constraints (carried forward)
 

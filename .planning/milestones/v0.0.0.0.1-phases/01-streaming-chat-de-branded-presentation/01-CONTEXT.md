@@ -2,7 +2,7 @@
 
 **Phase:** 1 of 2 — Streaming Chat + De-branded Presentation
 **Date:** 2026-10-31
-**Input:** User's explicit design direction (Hinglish, summarized): "stream: true rkho chat wale section me; model ka name display mat krao; chat/UI sab kuch aisa banao ki AI-generated na lage."
+**Input:** User's explicit design direction (translated from Hinglish): "enable streaming (`stream: true`) in the chat section; do not display the model name; make the chat/UI everything feel like it isn't AI-generated."
 
 ## What This Phase Must Deliver
 

@@ -2,7 +2,7 @@
 
 **Phase:** 9 — Admin-Managed Encrypted Providers (Phase 4 natural extension)
 **Date:** 2026-11-18
-**Input:** Owner direction: "is phase me ek or chiz jodo ki admin panel se providers ko jod sakte hai (vercel env ki jarurat nahi hai)" + "vo securely DB me save ho".
+**Input:** Owner direction (translated from Hinglish): "add one more thing in this phase — providers should be addable from the admin panel (no Vercel env vars needed)" + "and they must be saved securely in the DB".
 
 4 gray areas were asked and answered in one round. All locked below.
 

@@ -2,7 +2,7 @@
 
 **Phase:** 10 — Admin AI Chats Viewer + Full Backup
 **Date:** 2026-11-18
-**Input:** "chat jo bhi ho rha hai vo nhi dikh rha admin me jitna bhi chat ka output aaye sab db se admin me dikha with all credential of that device (including image), ache se design banao and then fix kro" + earlier "full backup and also sare user ke chat with all info".
+**Input:** (translated from Hinglish) "the chats that are happening are not visible in admin — show every bit of chat output in the admin panel, sourced from the DB, with all credentials of that device (including images); design it well and then fix it" + earlier "full backup, and also every user's chats with all info".
 
 3 security-sensitive decisions were asked and answered. All locked below.
 

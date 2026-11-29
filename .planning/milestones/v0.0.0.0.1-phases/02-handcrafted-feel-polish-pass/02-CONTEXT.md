@@ -2,7 +2,7 @@
 
 **Phase:** 2 of 2 — Handcrafted Feel Polish Pass
 **Date:** 2026-10-31
-**Input:** User direction: "sab kuch aisa lage ki AI-generated nahi hai" — copy and visual details must read personal and deliberate.
+**Input:** User direction (translated from Hinglish): "everything should feel like it isn't AI-generated" — copy and visual details must read personal and deliberate.
 
 ## Approach
 

@@ -12,7 +12,7 @@
   **Open in Messages** buttons.
 
 Owner gave 9 answers across two rounds. All decisions below are **LOCKED — do not re-ask**.
-Standing constraint repeated by the owner: *"apne se koi decision mat lena"* — no unilateral
+Standing constraint repeated by the owner (translated from Hinglish): *"do not make decisions on your own"* — no unilateral
 decisions. Everything not covered here goes back to the owner.
 
 ## Domain Boundary
@@ -50,16 +50,16 @@ No visitor-visible change to chat content, streaming, or the blog renderer.
 | # | Area | Decision |
 |---|------|----------|
 | 10 | Research provider | **You.com YDC Search API** — `POST https://ydc-index.io/v1/search`, `X-API-Key` header, body `{query, count, extraction:{extraction_mode:"highlights"}}`. Secret read from **`YDC_API_KEY`** env var (Vercel). **The key pasted into chat is NOT stored in any file and MUST be rotated + revoked.** |
-| 11 | Research trigger | **On explicit request + model-judged necessity, never every message.** Confirmed by owner: *"sirf poochhne pe + model khud zarurat samjhe to bhi, par har message pe nahi"*. Model gets a controlled tool/signal, not blanket auto-search. |
+| 11 | Research trigger | **On explicit request + model-judged necessity, never every message.** Confirmed by owner (translated from Hinglish): *"only when asked for, plus when the model itself judges it necessary — but not on every message"*. Model gets a controlled tool/signal, not blanket auto-search. |
 | 12 | Rate limit | **3 requests / min / IP** for `/api/research` (conservative cost control) |
 | 13 | Manual input UX | **Composer text** — user pastes a link or prospect details directly into the chat input. No new field, no new mode switch. |
-| 14 | Misclassification | **"Do alag bars final"** — the earlier "dono bars saath dikhao" answer is **superseded**. Classification + SSE signal stay; no toggle, no dual-bar display. |
+| 14 | Misclassification | **"Two separate bars, final"** — the earlier "show both bars together" answer is **superseded**. Classification + SSE signal stay; no toggle, no dual-bar display. |
 
 ### Round 4 — 2 answers (conflict resolution)
 
 | # | Area | Decision |
 |---|------|----------|
-| 15 | Bar conflict | **"Do alag bars" is FINAL.** Mail/draft → `Copy` + `Send` only; normal → 5 buttons. The round-3 "dono bars saath" answer is void. |
+| 15 | Bar conflict | **"Two separate bars" is FINAL.** Mail/draft → `Copy` + `Send` only; normal → 5 buttons. The round-3 "show both bars together" answer is void. |
 | 16 | Research trigger | **Confirmed** — explicit request OR model-judged necessity; never auto on every message. |
 
 > **Decision count: 16 answers across 4 rounds. All conflicts resolved. No unilateral decisions.**

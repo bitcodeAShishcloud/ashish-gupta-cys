@@ -140,7 +140,7 @@ Exact CSS values within the D-06 spec, component/helper structure, button placem
 
 - "Like Claude / ChatGPT / Mistral" — meaning **control over the conversation**, not a model picker. The user explicitly wants a real AI client feel while preserving the de-branded presentation (`PRES-01`).
 - "Humanizer type using font and many more things" — handcrafted, quiet precision: Inter prose with a proper measure, JetBrains Mono for meta/timestamps/counters, one easing curve, no glow, no generic AI-assistant phrasing. Achieved with **CSS only** because only four font files exist and CSP forbids external fonts.
-- Governing instruction from the user: **"koi aur flow nahi tutna chahiye"** (no other flow may break) and **"do not make any more mistakes"** — this is why the pass is one self-contained client-only change with a verification gate after it.
+- Governing instruction from the user: **"no other flow may break"** and **"do not make any more mistakes"** — this is why the pass is one self-contained client-only change with a verification gate after it.
 </specifics>
 
 <deferred>
