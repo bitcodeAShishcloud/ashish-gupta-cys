@@ -85,6 +85,8 @@ export default function BlogPage() {
                   alt={post.title}
                   loading="lazy"
                   decoding="async"
+                  width={post.imageWidth}
+                  height={post.imageHeight}
                   className="mb-4 h-36 w-full rounded-lg border border-border/60 object-cover"
                 />
               ) : null}

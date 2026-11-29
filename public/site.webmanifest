@@ -1,0 +1,12 @@
+{
+  "name": "Ashish Gupta | Cyber Security Portfolio",
+  "short_name": "Ashish Gupta",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05070A",
+  "theme_color": "#05070A",
+  "icons": [
+    { "src": "/favicon.webp", "sizes": "48x48", "type": "image/webp" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SwCleanup } from "@/components/sw-cleanup";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
-
-const SITE_URL = "https://www.ashishcys.cyou";
 
 /*
  * Self-hosted WOFF2 (Latin-subset, ~60KB total for all four weights).
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | Ashish Gupta",
   },
   description:
-    "Portfolio of Ashish Gupta, a 3rd-year B.Tech Cyber Security student at NIET. Projects, blog writeups, skills and an AI chat assistant. Ethical hacking, network defense and digital forensics.",
+    "Ashish Gupta — 3rd-year B.Tech Cyber Security student at NIET. Projects, security writeups, skills and an AI chat assistant.",
   keywords: [
     "Ashish Gupta",
     "cyber security portfolio",
@@ -54,7 +53,11 @@ export const metadata: Metadata = {
   creator: "Ashish Gupta",
   category: "technology",
   applicationName: "Ashish Gupta Portfolio",
-  icons: { icon: "/favicon.webp" },
+  icons: {
+    icon: [{ url: "/favicon.webp", type: "image/webp" }],
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -77,7 +80,8 @@ export const metadata: Metadata = {
     title: "Ashish Gupta | Cyber Security Portfolio",
     description:
       "3rd-year B.Tech Cyber Security student at NIET. Projects, writeups, skills and an AI chat assistant.",
-    images: ["/assets/og-image.webp"],
+    /* PNG, not WebP — X/Twitter's crawler does not render WebP twitter:images. */
+    images: ["/assets/og-image.png"],
   },
   robots: {
     index: true,
@@ -93,9 +97,13 @@ export const viewport: Viewport = {
   themeColor: "#05070A",
 };
 
-/* Person JSON-LD, inert data for search engines; allowed by the page CSP
-   (script-src 'unsafe-inline'), same as Next's own inline flight payload. */
-const personJsonLd = `{"@context":"https://schema.org","@type":"Person","name":"Ashish Gupta","jobTitle":"Cyber Security Student","url":"https://www.ashishcys.cyou","sameAs":["https://github.com/bitcodeAShishcloud","https://www.linkedin.com/in/ashish-gupta-037973259/"],"alumniOf":{"@type":"CollegeOrUniversity","name":"NIET, Greater Noida"}}`;
+/* Person + WebSite JSON-LD, inert data for search engines; allowed by the page CSP
+   (script-src 'unsafe-inline'), same as Next's own inline flight payload.
+   Person carries description/knowsAbout/image/email for entity/knowledge-graph
+   signals; WebSite declares the site as a whole. */
+const personJsonLd = `{"@context":"https://schema.org","@type":"Person","name":"Ashish Gupta","jobTitle":"Cyber Security Student","description":"3rd-year B.Tech Cyber Security student at NIET. Builds security tooling, writes hands-on writeups and ships an AI chat assistant.","url":"${SITE_URL}","image":"${SITE_URL}/assets/profile-photo.webp","email":"mailto:agupta38160@gmail.com","knowsAbout":["Ethical Hacking","Network Security","Digital Forensics","Penetration Testing","Threat Analysis","Linux","Python","Machine Learning"],"sameAs":["https://github.com/bitcodeAShishcloud","https://www.linkedin.com/in/ashish-gupta-037973259/"],"alumniOf":{"@type":"CollegeOrUniversity","name":"NIET, Greater Noida"}}`;
+
+const websiteJsonLd = `{"@context":"https://schema.org","@type":"WebSite","name":"Ashish Gupta | Cyber Security Portfolio","url":"${SITE_URL}","publisher":{"@type":"Person","name":"Ashish Gupta","url":"${SITE_URL}"}}`;
 
 /*
  * Pre-paint critical styles. The bundled stylesheet is a separate request, so
@@ -129,6 +137,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: personJsonLd }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: websiteJsonLd }}
         />
         <div className="bg-grid" aria-hidden />
         <div className="relative z-0 min-h-screen">{children}</div>

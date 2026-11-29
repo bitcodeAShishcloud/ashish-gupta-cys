@@ -7,8 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Markdown } from "@/components/markdown";
 import { Reveal } from "@/components/reveal";
 import { BLOG_POSTS } from "@/lib/content";
-
-const SITE_URL = "https://www.ashishcys.cyou";
+import { SITE_URL } from "@/lib/site";
 
 /*
  * Server component: content is pre-rendered per slug (generateStaticParams),
@@ -44,6 +43,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       siteName: "Ashish Gupta, Cyber Security",
       title: post.title,
       description: post.excerpt,
+      /* Both set to post.date: the data model has no separate updated field,
+         so published == last modified until one exists. */
+      publishedTime: post.date,
+      modifiedTime: post.date,
       images: [img],
     },
     twitter: {
@@ -67,8 +70,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
+    dateModified: post.date,
     author: { "@type": "Person", name: "Ashish Gupta", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "Ashish Gupta", url: SITE_URL },
+    publisher: {
+      "@type": "Organization",
+      name: "Ashish Gupta",
+      url: SITE_URL,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon.webp` },
+    },
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/blog/${post.id}` },
     image: post.image
       ? `${SITE_URL}${post.image}`

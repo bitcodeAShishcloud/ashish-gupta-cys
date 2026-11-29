@@ -24,6 +24,8 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-09-27",
     readTime: "8 min read",
     image: "/blog-images/poppit-ai.webp",
+    imageWidth: 1280,
+    imageHeight: 900,
     content: `
 **Poppit AI** is a conversational assistant I built end to end: a fine-tuned [Gemma 2B](https://huggingface.co/google/gemma-2b) served through a FastAPI backend, with a custom ChatGPT-style UI on top. The full source lives at [github.com/bitcodeAShishcloud/Poppit-Ai](https://github.com/bitcodeAShishcloud/Poppit-Ai) and the web UI is hosted on GitHub Pages.
 

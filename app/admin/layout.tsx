@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Home } from "lucide-react";
+
+/*
+ * robots.txt Disallow only stops crawling — if the URL is discovered through
+ * an external link Google may still surface it. noindex here is defense in
+ * depth for a page that must never appear in search results.
+ */
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 /*
  * Standalone admin console, deliberately without the public navbar/footer,

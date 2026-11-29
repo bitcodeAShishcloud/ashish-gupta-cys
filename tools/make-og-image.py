@@ -75,13 +75,25 @@ out = img.convert("RGB")
 out.save("public/assets/og-image.webp", "WEBP", quality=92, method=4)
 print("og-image.webp", out.size, os.path.getsize("public/assets/og-image.webp") // 1024, "KB")
 
-# profile photo: 512px webp within 40KB
-p = Image.open("public/assets/profile-photo.png").convert("RGB").resize((512, 512), Image.LANCZOS)
-kb = 0
-for q in (82, 78, 74, 70, 64, 58):
-    p.save("public/assets/profile-photo.webp", "WEBP", quality=q, method=5)
-    kb = os.path.getsize("public/assets/profile-photo.webp") // 1024
-    print(f"profile q{q}: {kb} KB")
-    if kb <= 38:
-        break
-print("final profile-photo.webp", p.size, kb, "KB")
+# PNG twin for twitter:image — X's crawler does not render WebP previews.
+out.save("public/assets/og-image.png", "PNG", optimize=True)
+print("og-image.png", out.size, os.path.getsize("public/assets/og-image.png") // 1024, "KB")
+
+# apple-touch-icon: 180x180 PNG from the favicon (iOS home screen + manifest icon)
+ico = Image.open("public/favicon.webp").convert("RGBA").resize((180, 180), Image.LANCZOS)
+ico.save("public/apple-touch-icon.png", "PNG", optimize=True)
+print("apple-touch-icon.png", ico.size, os.path.getsize("public/apple-touch-icon.png") // 1024, "KB")
+
+# profile photo: 512px webp within 40KB (skipped when the raw source is absent)
+if not os.path.exists("public/assets/profile-photo.png"):
+    print("profile-photo.png missing — skipping profile regeneration")
+else:
+    p = Image.open("public/assets/profile-photo.png").convert("RGB").resize((512, 512), Image.LANCZOS)
+    kb = 0
+    for q in (82, 78, 74, 70, 64, 58):
+        p.save("public/assets/profile-photo.webp", "WEBP", quality=q, method=5)
+        kb = os.path.getsize("public/assets/profile-photo.webp") // 1024
+        print(f"profile q{q}: {kb} KB")
+        if kb <= 38:
+            break
+    print("final profile-photo.webp", p.size, kb, "KB")

@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/lib/content";
-
-const BASE = "https://www.ashishcys.cyou";
+import { SITE_URL as BASE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts: MetadataRoute.Sitemap = BLOG_POSTS.map((p) => ({
