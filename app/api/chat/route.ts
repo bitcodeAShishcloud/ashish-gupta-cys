@@ -265,7 +265,7 @@ export async function POST(req: NextRequest) {
       {
         error: "provider_not_configured",
         message:
-          "No AI provider is configured yet. The site owner needs to set AI_PROVIDERS_JSON on the server.",
+          "No AI provider is configured yet. The site owner needs to add one in the admin panel.",
       },
       { status: 503 },
     );

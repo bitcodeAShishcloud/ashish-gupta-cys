@@ -115,8 +115,14 @@ export async function loadProvidersAsync(): Promise<ProviderRegistry> {
     for (const p of envReg.providers) byId.set(p.id, p);
     for (const p of dbProviders) byId.set(p.id, p);
     const providers = Array.from(byId.values());
-    const activeRow = dbProviders.find((p) => (p as unknown as { active?: number }).active === 1);
-    const activeId = activeRow?.id ?? envReg.activeId ?? providers[0]?.id ?? "";
+    // Select the active provider from the DB's `active` flag, not from the
+    // raw mapped ProviderConfig (which intentionally omits that column).
+    const activeDbRow = res.rows.find(
+      (r) => Number(r["active"] ?? 0) === 1 && !["image", "video"].includes(String(r["type"] ?? "chat")),
+    );
+    const activeId = activeDbRow
+      ? String(activeDbRow["id"])
+      : (envReg.activeId ?? providers.find((p) => !isImageProvider(p) && !isVideoProvider(p))?.id ?? "");
     const reg = { activeId, providers };
     _registryCache = { at: now, reg };
     return reg;
