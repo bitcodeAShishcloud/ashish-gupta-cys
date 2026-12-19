@@ -864,7 +864,7 @@ Static architecture forces the data-modeling decisions, attempt schemas, topic t
     readTime: "9 min read",
     image: "/blog-images/freelance-exam-portal-thumb.webp",
     imageWidth: 1280,
-    imageHeight: 900,
+    imageHeight: 800,
     content: `
 [ExamPortal](https://examportal.indevs.in/) is the most security-sensitive build in my freelance portfolio: an online examination engine where the threat model is the user taking the test. I designed and shipped it solo, and the engineering decisions are less about pages and more about **trust boundaries**.
 
@@ -919,7 +919,7 @@ In an exam system the hard part is not rendering questions, it is deciding what 
     readTime: "7 min read",
     image: "/blog-images/freelance-zengyata-thumb.webp",
     imageWidth: 1280,
-    imageHeight: 900,
+    imageHeight: 800,
     content: `
 [Zengyata](https://zengyata.com/) is an online-first coaching institute, "The Power of Knowing." My job was to turn a genuinely unusual set of teaching constraints into a website that felt like a promise kept rather than a sales pitch.
 
@@ -1233,7 +1233,7 @@ export const PORTFOLIO = {
       caseStudy: "freelance-exam-portal",
       image: "/blog-images/freelance-exam-portal-thumb.webp",
       thumbW: 1280,
-      thumbH: 900,
+      thumbH: 800,
       freelance: true,
     },
     {
@@ -1245,7 +1245,7 @@ export const PORTFOLIO = {
       caseStudy: "freelance-zengyata",
       image: "/blog-images/freelance-zengyata-thumb.webp",
       thumbW: 1280,
-      thumbH: 900,
+      thumbH: 800,
       freelance: true,
     },
     {
