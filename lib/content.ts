@@ -1108,11 +1108,11 @@ export const PORTFOLIO = {
       "https://docs.google.com/document/d/e/2PACX-1vRSxngFM1nfzOhgb7wWJaqsN7FS6lgv8Fdh0UUuuYAfLS4siboHQsTRL-bdKhMAl7VlqvKa9_uXfxyY/pub",
   },
   about:
-    "I'm a dedicated 3rd-year Cyber Security student at NIET, Greater Noida, with a deep passion for protecting digital assets and understanding the intricacies of cyber threats. I specialize in network defense, ethical hacking, and digital forensics, and I combine Python and C++ with security expertise to build comprehensive solutions.",
+    "I'm a dedicated 4th-year Cyber Security student at NIET, Greater Noida, with a deep passion for protecting digital assets and understanding the intricacies of cyber threats. I specialize in network defense, ethical hacking, and digital forensics, and I combine Python and C++ with security expertise to build comprehensive solutions.",
   education: {
     degree: "Bachelor's in Cyber Security",
     institution: "NIET, Greater Noida",
-    year: "2024 - 2028 (3rd Year)",
+    year: "2024 - 2028 (4th Year)",
     description:
       "Currently pursuing a comprehensive degree in Cyber Security with focus on network security, ethical hacking, digital forensics, and cyber threat analysis. Actively participating in security workshops and practical labs.",
     subjects: ["Network Security", "Cryptography", "Digital Forensics", "Ethical Hacking", "Cyber Law"],

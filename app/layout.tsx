@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | Ashish Gupta",
   },
   description:
-    "Ashish Gupta — 3rd-year B.Tech Cyber Security student at NIET. Projects, security writeups, skills and an AI chat assistant.",
+    "Ashish Gupta — 4th-year B.Tech Cyber Security student at NIET. Projects, security writeups, skills and an AI chat assistant.",
   keywords: [
     "Ashish Gupta",
     "cyber security portfolio",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     siteName: "Ashish Gupta | Cyber Security",
     title: "Ashish Gupta | Cyber Security Portfolio",
     description:
-      "3rd-year B.Tech Cyber Security student at NIET. Projects, writeups, skills and an AI chat assistant.",
+      "4th-year B.Tech Cyber Security student at NIET. Projects, writeups, skills and an AI chat assistant.",
     images: [
       {
         url: "/assets/og-image.webp",
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ashish Gupta | Cyber Security Portfolio",
     description:
-      "3rd-year B.Tech Cyber Security student at NIET. Projects, writeups, skills and an AI chat assistant.",
+      "4th-year B.Tech Cyber Security student at NIET. Projects, writeups, skills and an AI chat assistant.",
     /* PNG, not WebP — X/Twitter's crawler does not render WebP twitter:images. */
     images: ["/assets/og-image.png"],
   },
@@ -101,7 +101,7 @@ export const viewport: Viewport = {
    (script-src 'unsafe-inline'), same as Next's own inline flight payload.
    Person carries description/knowsAbout/image/email for entity/knowledge-graph
    signals; WebSite declares the site as a whole. */
-const personJsonLd = `{"@context":"https://schema.org","@type":"Person","name":"Ashish Gupta","jobTitle":"Cyber Security Student","description":"3rd-year B.Tech Cyber Security student at NIET. Builds security tooling, writes hands-on writeups and ships an AI chat assistant.","url":"${SITE_URL}","image":"${SITE_URL}/assets/profile-photo.webp","email":"mailto:agupta38160@gmail.com","knowsAbout":["Ethical Hacking","Network Security","Digital Forensics","Penetration Testing","Threat Analysis","Linux","Python","Machine Learning"],"sameAs":["https://github.com/bitcodeAShishcloud","https://www.linkedin.com/in/ashish-gupta-037973259/"],"alumniOf":{"@type":"CollegeOrUniversity","name":"NIET, Greater Noida"}}`;
+const personJsonLd = `{"@context":"https://schema.org","@type":"Person","name":"Ashish Gupta","jobTitle":"Cyber Security Student","description":"4th-year B.Tech Cyber Security student at NIET. Builds security tooling, writes hands-on writeups and ships an AI chat assistant.","url":"${SITE_URL}","image":"${SITE_URL}/assets/profile-photo.webp","email":"mailto:agupta38160@gmail.com","knowsAbout":["Ethical Hacking","Network Security","Digital Forensics","Penetration Testing","Threat Analysis","Linux","Python","Machine Learning"],"sameAs":["https://github.com/bitcodeAShishcloud","https://www.linkedin.com/in/ashish-gupta-037973259/"],"alumniOf":{"@type":"CollegeOrUniversity","name":"NIET, Greater Noida"}}`;
 
 const websiteJsonLd = `{"@context":"https://schema.org","@type":"WebSite","name":"Ashish Gupta | Cyber Security Portfolio","url":"${SITE_URL}","publisher":{"@type":"Person","name":"Ashish Gupta","url":"${SITE_URL}"}}`;
 

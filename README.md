@@ -6,7 +6,7 @@
 ![UI](https://img.shields.io/badge/UI-shadcn%2Fui%20%2B%20Tailwind-00D4FF?style=for-the-badge&logo=tailwindcss)
 ![Status](https://img.shields.io/badge/Status-Available%20for%20Opportunities-brightgreen?style=for-the-badge)
 
-**🎓 B.Tech CSE (Cyber Security) | NIET Greater Noida | 3rd Year**
+**🎓 B.Tech CSE (Cyber Security) | NIET Greater Noida | 4th Year**
 
 [📧 Contact](mailto:agupta38160@gmail.com) • [💼 LinkedIn](https://www.linkedin.com/in/ashish-gupta-037973259/) • [🐙 GitHub](https://github.com/bitcodeAShishcloud) • [📄 Resume](https://docs.google.com/document/d/e/2PACX-1vRSxngFM1nfzOhgb7wWJaqsN7FS6lgv8Fdh0UUuuYAfLS4siboHQsTRL-bdKhMAl7VlqvKa9_uXfxyY/pub)
 
