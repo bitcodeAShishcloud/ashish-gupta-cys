@@ -853,6 +853,236 @@ Notes and past papers are **static files** served from the edge: byte-stable, ca
 Static architecture forces the data-modeling decisions, attempt schemas, topic tags, to the front, and pays back in the simplest runtime possible. And a small local computation beats a remote model call on both latency and privacy.
 `,
   },
+  {
+    id: "freelance-exam-portal",
+    title: "Case Study: A Secure Online Examination Engine with Live Proctoring",
+    excerpt:
+      "The Exam Portal build — six question types, real-time Socket.io proctoring with graduated interventions, server-side atomic result validation, RBAC and session-bound CSRF, and PDF/CSV/XLSX result exports.",
+    category: "Freelance",
+    tags: ["Next.js", "Socket.io", "Monaco Editor", "Security"],
+    date: "2026-11-18",
+    readTime: "9 min read",
+    image: "/blog-images/freelance-exam-portal-thumb.webp",
+    imageWidth: 1280,
+    imageHeight: 900,
+    content: `
+[ExamPortal](https://examportal.indevs.in/) is the most security-sensitive build in my freelance portfolio: an online examination engine where the threat model is the user taking the test. I designed and shipped it solo, and the engineering decisions are less about pages and more about **trust boundaries**.
+
+## Six Question Types, One Grading Model
+The engine handles MCQ, multi-select, true/false, short answer, essay, and **code** questions in one exam. Grading is deliberately split:
+
+- **Auto-grading** for the objective types, with configurable **negative marking** and **partial credit** for multi-select.
+- **Manual grading** for essays and code, in a teacher review queue.
+
+The headline number on the landing page, 98.4% auto-graded, is a design target for objective-heavy exams, not a claim about any real cohort.
+
+## Live Proctoring 2.0
+The interesting subsystem is proctoring over **Socket.io**. The browser watches for tab switches, fullscreen exits, paste events, and focus loss, and streams violations to the server. What makes it more than a cheating detector is the **graduated intervention ladder**:
+
+1. a warning shown to the candidate,
+2. a **+5 minute bonus**,
+3. a **pause attempt**,
+4. a **remote submit** by the proctor.
+
+Every intervention is a real-time event, so the proctor's panel and the candidate's screen stay in sync without polling. The demo UI's "1,240 active live candidates" and "0 proctor alerts" are illustrative counters, not live data.
+
+## Server-Side Result Validation
+The single most important rule: **the client is never trusted about the score**. On submit, the server re-validates every answer against the question bank, the exam timer, the ban state, and the recorded focus violations. finishing after the deadline or while banned does not silently produce a passing result. The token bucket of timing checks is atomic, so a candidate cannot split a submission into two calls to game grading.
+
+## Auth and Multi-Tenancy
+Three role panels, **Admin / Teacher / Student**, sit behind RBAC. Student sessions are bound to a session id with **session-bound CSRF tokens** and **httpOnly cookies**. A question bank can be populated by **bulk CSV import**, and students imported the same way, because institute staff work in spreadsheets, not forms.
+
+## The Candidate Experience
+- **STEM questions** render LaTeX via \`\$math\$\` / \`\$\$math\$\$\`, with a slide-out **scientific calculator** so no external tool is needed.
+- **Code questions** use a **Monaco Editor** sandbox with syntax highlighting.
+- **Timed exams** auto-submit when the clock runs out, so a lost connection does not lose the attempt.
+
+## Results and Analytics
+Results export to **PDF, CSV, and multi-sheet XLSX**, and the platform analytics panel aggregates attempt data for the institute. Cloudinary **signed uploads** handle the managed tier's image questions.
+
+## Deployment Tiers
+- **Community** — free, self-hosted,
+- **Institutional** — managed, with dedicated **high-concurrency Socket.io** infrastructure, custom branding, and a subdomain.
+
+## What I Learned
+In an exam system the hard part is not rendering questions, it is deciding what the server will believe. Proctoring signals, timers, and grades all arrive from a browser that has every incentive to lie. Treat every one of them as untrusted input, re-derive the result on the server, and the rest of the architecture becomes straightforward.
+`,
+  },
+  {
+    id: "freelance-zengyata",
+    title: "Case Study: Zengyata — a Coaching Platform Built on Honest Constraints",
+    excerpt:
+      "The Zengyata build — JEE/NEET/SAT/IGCSE/IB coaching with 1-on-1 mentorship and capped micro-batches of 10, a transparent 21-day refund policy, and blog content mapped to official syllabi.",
+    category: "Freelance",
+    tags: ["Next.js", "Content Architecture", "SEO", "Accessibility"],
+    date: "2026-11-16",
+    readTime: "7 min read",
+    image: "/blog-images/freelance-zengyata-thumb.webp",
+    imageWidth: 1280,
+    imageHeight: 900,
+    content: `
+[Zengyata](https://zengyata.com/) is an online-first coaching institute, "The Power of Knowing." My job was to turn a genuinely unusual set of teaching constraints into a website that felt like a promise kept rather than a sales pitch.
+
+## The Two-Format Model
+Zengyata offers exactly two formats, and the site makes the distinction impossible to miss:
+
+- **1-on-1 personal mentorship** — one student per mentor, a monthly plan rewritten from the student's test data, and same-day doubt calls.
+- **Micro batches capped at 10** — five live classes a week, two doubt clinics, and intra-batch ranking.
+
+The cap is the differentiator. The copy states plainly that it is **not adjusted for revenue**, which is a strong claim, so the design gives it room to breathe instead of burying it in a feature grid.
+
+## Course Taxonomy
+Courses span **JEE, NEET, Foundation (classes 6–10), SAT, IGCSE, and IB**, each with its own class-level detail page. The routes are real URLs, \`/results/2025/\`, \`/faculty/\`, \`/admissions/\`, \`/free-demo-class/\`, which keeps them shareable and indexable.
+
+## The Measurement Ethos
+Two decisions shaped the content architecture:
+
+1. **Results are published only after official scorecard verification and with the student's consent.** No "topper" marketing before the scorecard exists.
+2. Faculty cards and contact details are explicitly **placeholders until verified** data is supplied. Shipping a polished site with honest placeholders beats shipping confident lies.
+
+A written **21-day transparent refund window** sits in its own policy page next to privacy and terms, not in a footer footnote.
+
+## The Weekly Rhythm as Content
+The site explains the actual cadence: live classes (recorded for revision), chapter notes and solved sets mapped to the official syllabus, **one timed test a week reviewed question by question**, and a monthly written parent report. That rhythm, not vague "personal attention," is the product.
+
+## Blog Strategy
+The blog has three articles that mirror real student questions: a JEE study plan built around the official syllabus, spaced revision for NEET Biology, and a 1-on-1 versus batch comparison. Each one targets a specific search intent and links back to the relevant course page.
+
+## What I Learned
+The best design decision here was restraint. When a client's differentiator is honesty, the site has to be honest too: verified results only, labeled placeholders, and a refund policy in plain language. Credibility is a feature you build, not a tone you write.
+`,
+  },
+  {
+    id: "freelance-bhavyagyan-academy",
+    title: "Case Study: BhavyaGyan Academy and the WhatsApp-First Enquiry Funnel",
+    excerpt:
+      "The BhavyaGyan Academy build — a React 19 SPA for JEE/NEET/Foundation coaching where every enquiry form builds a prefilled wa.me message, with zero enquiry storage and deliberately honest legal pages.",
+    category: "Freelance",
+    tags: ["React 19", "WhatsApp API", "Vite", "Local SEO"],
+    date: "2026-11-12",
+    readTime: "7 min read",
+    image: "/blog-images/freelance-bhavyagyan-academy-thumb.webp",
+    imageWidth: 1280,
+    imageHeight: 900,
+    content: `
+[BhavyaGyan Academy](https://bhavyagyan.vercel.app/) is a concept-focused coaching institute for JEE, NEET, and Foundation. The interesting part of the build is the conversion layer: there is no enquiry backend at all. Every form ends in **WhatsApp**.
+
+## A React 19 SPA, Carefully Scoped
+The site is a Vite + React 19 single-page app with routes for courses, about, results, faculty, contact, privacy, and terms. The design tokens are deliberate: a deep navy \`#0E1F45\`, DM Sans for UI, DM Serif Display for headings, and an orange accent on the primary CTA.
+
+**Schema.org EducationalOrganization** markup carries the institute's real phone and email into search results, so local discovery works even though the app is client-rendered.
+
+## The WhatsApp-First Funnel
+Two forms do all the conversion work:
+
+- a **quick enquiry** (name, current class, preferred option),
+- a **contact form** (student, parent, phone, email, class, course, enquiry type, message).
+
+Both use the same pattern: client-side validation via a shared \`validateForm\` helper, then assemble a prefilled message and open it in a new tab:
+
+\`\`\`js
+const url = "https://wa.me/919031203310?text=" + encodeURIComponent(text);
+window.open(url, "_blank", "noopener,noreferrer");
+\`\`\`
+
+The success copy is intentionally precise: *"Your message is ready in WhatsApp. Please press Send there."* The site never claims a message was delivered, because the user still has to send it. That one line prevents a whole class of false confirmations.
+
+## Zero Enquiry Storage
+No form data is written to a database. There is no local enquiry store, no third-party CRM. The privacy and terms pages say exactly that, and mark academy-specific retention, security, and refund policies as **to be confirmed by the academy** rather than inventing them. Third parties are limited to Google Fonts and WhatsApp, both named.
+
+## Why This Fits the Client
+For an institute whose staff live in WhatsApp, a backend would be a liability: another login, another inbox, another thing to maintain. Meeting the client where they already work is more valuable than a technically fancier form that nobody checks.
+
+## What I Learned
+A conversion funnel does not need a database. It needs a clear handoff to the channel the customer actually uses, honest success copy, and a legal page that describes the system you shipped rather than the system you wish you had.
+`,
+  },
+  {
+    id: "freelance-jbsss-school",
+    title: "Case Study: A Government Senior Secondary School Site Built for Clarity",
+    excerpt:
+      "The J.B. Senior Secondary School build — a React Vite site for a Kushinagar school with a four-step admissions flow, four academic wings, filterable notices, accessible facilities, and honest placeholder contact data.",
+    category: "Freelance",
+    tags: ["React", "Vite", "Accessibility", "Local SEO"],
+    date: "2026-11-08",
+    readTime: "7 min read",
+    image: "/blog-images/freelance-jbsss-school-thumb.webp",
+    imageWidth: 1280,
+    imageHeight: 900,
+    content: `
+[J.B. Senior Secondary School](https://jbsssfazilnagar.com/), Jogia Janubi Patti, Kushinagar, has served its community since 2021. The brief was a school website that parents could actually use, and the guiding constraint was clarity over flourish.
+
+## Admissions as a Four-Step Path
+Admissions for 2026–27 run from Nursery to Class 12. I structured the flow as four explicit steps:
+
+1. online enquiry,
+2. campus visit,
+3. documents,
+4. interaction and confirmation.
+
+Next to it sit an **age-criteria table** and a **document checklist**: birth certificate, Aadhaar, mark sheet, transfer certificate, photographs, address proof, and migration certificate. A parent can answer "what do I need and what happens next" in one sitting.
+
+## Academics and Facilities
+The academics page splits the school into four wings, **Primary (Nur–5), Middle (6–8), Secondary (9–10), Senior Secondary (11–12)**, with Science, Commerce, and Arts streams at the top. The facilities page lists science labs, a computer lab, a library, sports and playground, safe transport, and a **wheelchair-accessible campus with ramps**.
+
+## A Notices Board That Is Actually a Board
+The notices section has category filters, All / Admissions / Exams / Holidays / Events, with dated notices and NEW badges. It is the kind of low-glamour feature that gets used every week, so I gave it a first-class route instead of a homepage widget.
+
+## Honest Placeholders
+Where real data was not supplied, the site says so. The gallery uses **explicit SVG placeholders** instead of pretending to have campus photos, and the contact phone and email are labeled placeholders pending verification with the school office. The Google Maps link is real (a Maps CID), so location is never in doubt.
+
+The enquiry form shows a success state via a short client-side delay; there is no backend behind it yet. That is a known limitation stated in the build, not a hidden one.
+
+## Performance and Accessibility
+Inter for UI and Merriweather for long-form text, high-contrast body copy, semantic headings and landmarks, and keyboard-reachable controls. Because the audience includes parents on low-end phones, the SPA stays light and images are kept optional until real assets arrive.
+
+## What I Learned
+For a school site, the win is not animation, it is removing uncertainty: a clear admissions path, a real map link, and honest placeholders. Parents trust a site that admits what it does not yet have.
+`,
+  },
+  {
+    id: "freelance-radha-furniture",
+    title: "Case Study: A Bilingual Furniture Catalog with a Self-Service CMS",
+    excerpt:
+      "The Radha Furniture Company & AV Electronics build — a bilingual EN/HI product catalog, category tabs and search, a WhatsApp callback funnel, and an admin CMS with live preview, raw JSON editing, and image uploads.",
+    category: "Freelance",
+    tags: ["React 18", "Tailwind CSS", "CMS", "WhatsApp"],
+    date: "2026-11-04",
+    readTime: "8 min read",
+    image: "/blog-images/freelance-radha-furniture-thumb.webp",
+    imageWidth: 1280,
+    imageHeight: 900,
+    content: `
+[Radha Furniture Company & AV Electronics](https://www.radhafurniturecompany.com/) is a wholesale wooden and modular furniture factory plus AV showroom in Kopa Bazar, Saran. The business sells furniture and electronics, so the site had to do two jobs: show a large catalog, and let the owner update it without calling me.
+
+## Bilingual by Data Model
+Every piece of display content is a localized object, \`{ en, hi }\`, with a language toggle that flips the whole UI. Category labels, product names, badges, descriptions, branch addresses, form labels, even the WhatsApp message template, are all localized. Because localization is in the **data** rather than hardcoded in components, adding Hindi to a new field is a content edit, not a code change.
+
+## The Product Catalog
+The catalog is a data-driven UI over one schema: category tabs, a search box, and product cards with badges, descriptions, and images. Each product has a stable slug id, so a card can open an enquiry modal with that exact item pre-filled. The floating WhatsApp button and header button both carry the same item context.
+
+## Conversion Through WhatsApp
+The callback form collects name, phone, and interest, then builds a prefilled WhatsApp message from a template with \`{name}\`, \`{phone}\`, and \`{interest}\` placeholders. For a wholesale furniture business, the order starts as a conversation, so the site optimizes for starting one, not for capturing a lead into a CRM nobody opens.
+
+**Wedding packages**, **300 KM free delivery**, and **easy EMI** sit as offer surfaces because those are the three questions every buyer asks.
+
+## The Admin CMS
+This is the part I am proudest of. A password-protected \`/admin\` route gives the owner:
+
+- a **settings editor** over a documented schema (hero, offers, products, about, social, contact, footer, modal, floating button),
+- a **live preview** rendered at a scaled 1280px viewport, so unsaved changes are visible before publish,
+- a **Raw JSON** editor for power edits, with "Load current" / "Load defaults" / "Apply",
+- an **Image Gallery** with upload and delete backed by \`/api/images\`.
+
+The schema drives both the form editor and the public renderer: one content object, one source of truth. Content changes publish without a redeploy, and the owner can upload a product photo from the same screen where they add the product.
+
+## Architecture Note
+The frontend is a Vite React 18 SPA styled with Tailwind's amber/stone palette. The admin API runs on a Cloudflare backend (\`npm run dev:cf\` locally); when that backend is unavailable the editor degrades gracefully instead of breaking the public site.
+
+## What I Learned
+A CMS is not a feature you bolt on, it is a consequence of treating content as structured data. Get the schema right and the public page, the form editor, the raw JSON editor, and the live preview all become different views of one object.
+`,
+  },
 ];
 
 export const BLOG_CATEGORIES = Array.from(
@@ -866,7 +1096,7 @@ export const PORTFOLIO = {
   tagline:
     "Cyber Security student at NIET, building skills in network defense, ethical hacking, and digital forensics.",
   stats: [
-    { label: "Projects", value: "11" },
+    { label: "Projects", value: "16" },
     { label: "Internships", value: "2" },
     { label: "Certifications", value: "2" },
   ],
@@ -892,7 +1122,7 @@ export const PORTFOLIO = {
       title: "Freelance Web Developer",
       org: "Self-employed",
       year: "2025-Present",
-      desc: "Solo delivery of four production web properties for coaching institutes and a dental clinic: architecture and responsive frontends, forms and booking funnels, a PWA offline strategy, local-SEO schema, and the full deploy pipeline (Vercel edge + Cloudflare, custom DNS and TLS).",
+      desc: "Solo delivery of ten production web properties: coaching and school portals, a secure exam engine with live proctoring, a dental clinic funnel, a bilingual furniture catalog with a self-service CMS, and a no-code builder — spanning responsive frontends, PWA offline strategy, local-SEO schema, and full deploy pipelines (Vercel edge + Cloudflare, custom DNS and TLS).",
       tech: ["Responsive Frontend", "PWA", "Vercel", "Cloudflare", "Local SEO"],
     },
     {
@@ -992,6 +1222,66 @@ export const PORTFOLIO = {
       image: "/blog-images/freelance-infinity-classes-thumb.webp",
       thumbW: 720,
       thumbH: 506,
+      freelance: true,
+    },
+    {
+      name: "Exam Portal",
+      category: "Freelancing",
+      desc: "A secure online examination engine: six question types, real-time Socket.io proctoring with graduated interventions, server-side atomic result grading, RBAC with session-bound CSRF, and PDF/CSV/XLSX export.",
+      tech: ["Next.js", "Socket.io", "Monaco Editor", "Security"],
+      live: "https://examportal.indevs.in/",
+      caseStudy: "freelance-exam-portal",
+      image: "/blog-images/freelance-exam-portal-thumb.webp",
+      thumbW: 1280,
+      thumbH: 900,
+      freelance: true,
+    },
+    {
+      name: "Zengyata",
+      category: "Freelancing",
+      desc: "Online-first coaching platform for JEE/NEET/SAT/IGCSE/IB: 1-on-1 mentorship and capped micro-batches of 10, verified-results-only policy, transparent 21-day refunds, and syllabus-mapped blog content.",
+      tech: ["Next.js", "Content Architecture", "SEO", "Accessibility"],
+      live: "https://zengyata.com/",
+      caseStudy: "freelance-zengyata",
+      image: "/blog-images/freelance-zengyata-thumb.webp",
+      thumbW: 1280,
+      thumbH: 900,
+      freelance: true,
+    },
+    {
+      name: "BhavyaGyan Academy",
+      category: "Freelancing",
+      desc: "Concept-focused JEE/NEET/Foundation coaching site with a WhatsApp-first enquiry funnel: every form builds a prefilled wa.me message, zero enquiry storage, schema.org institute markup, and honest legal pages.",
+      tech: ["React 19", "WhatsApp API", "Vite", "Local SEO"],
+      live: "https://bhavyagyan.vercel.app/",
+      caseStudy: "freelance-bhavyagyan-academy",
+      image: "/blog-images/freelance-bhavyagyan-academy-thumb.webp",
+      thumbW: 1280,
+      thumbH: 900,
+      freelance: true,
+    },
+    {
+      name: "J.B. Senior Secondary School",
+      category: "Freelancing",
+      desc: "Kushinagar school website: four-step 2026–27 admissions flow, four academic wings, filterable notices board, wheelchair-accessible campus info, and honest placeholder contact data.",
+      tech: ["React", "Vite", "Accessibility", "Local SEO"],
+      live: "https://jbsssfazilnagar.com/",
+      caseStudy: "freelance-jbsss-school",
+      image: "/blog-images/freelance-jbsss-school-thumb.webp",
+      thumbW: 1280,
+      thumbH: 900,
+      freelance: true,
+    },
+    {
+      name: "Radha Furniture Company",
+      category: "Freelancing",
+      desc: "Bilingual EN/HI wholesale furniture and AV showroom catalog: category tabs and search, WhatsApp callback funnel, and a password-protected admin CMS with live preview, raw JSON editing, and image uploads.",
+      tech: ["React 18", "Tailwind CSS", "CMS", "WhatsApp"],
+      live: "https://www.radhafurniturecompany.com/",
+      caseStudy: "freelance-radha-furniture",
+      image: "/blog-images/freelance-radha-furniture-thumb.webp",
+      thumbW: 1280,
+      thumbH: 900,
       freelance: true,
     },
     {
